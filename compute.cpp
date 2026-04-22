@@ -666,3 +666,26 @@ double calc_trans(int k, int j, double** P) {
 
   return ret;
 }
+
+/*
+  Calculate stationary distrubution
+  tk array of length tk_l
+  lambda array effective population sizes
+  both has length tk_l
+
+  stationary distribution will be put in results array, also of length tk
+
+  stationary(i) = exp(-sum_{j=0}^{i-1}{tau_j/lambda_j}*P2[void])
+*/
+
+void calculate_stationary_norm(int tk_l, double* results, double** P) {
+  double stationary_sum = 0;
+  results[0] = P[2][0];//fix this
+  for (int i = 1;i < tk_l;i++) {
+      results[i] = P[2][i] * P[0][i - 1];
+    }
+
+  for (int i = 0;i < tk_l;i++)
+    stationary_sum += results[i];
+
+}

@@ -10,6 +10,7 @@
 #include "bfgs.h"
 #include "compute.h"
 #include "fpsmc.h"
+#include "bayes.h"
 #include "splineEPsize.h"
 
 extern int nThreads;
@@ -608,7 +609,13 @@ int psmc_wrapper(args* pars, int blocksize) {
       delete[] data[i].pos;
     }
   }
-    
+  stoptimer(datareader_timer);
+  fprintf(stdout, "MM\tfilereading took: (wall(min),cpu(min)):(%f,%f)\n", datareader_timer.tids[1],
+    datareader_timer.tids[0]);
+  if (pars->doBayes){
+    bayes_fit(pars->perc->mm, 1000, tk_l, output_theta/2, rho);
+    return;
+  }
   //stupid hook for allocating //fw bw
   fws_bws = new fw_bw[std::min(nThreads, nChr)];
   for (int i = 0; i < std::min(nThreads, nChr); i++) {
@@ -623,9 +630,6 @@ int psmc_wrapper(args* pars, int blocksize) {
   }
 
 
-  stoptimer(datareader_timer);
-  fprintf(stdout, "MM\tfilereading took: (wall(min),cpu(min)):(%f,%f)\n", datareader_timer.tids[1],
-    datareader_timer.tids[0]);
   main_analysis(tk, tk_l, epsize, theta, rho, pattern, ndim, pars->nIter, max_t, output_theta);
 
   if (data) delete[] data;

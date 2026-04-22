@@ -43,6 +43,7 @@ typedef struct {
   int nIter;
   int doLinear;
   int doNorm;
+  int doBayes;
   int optRho;
   double init;
   char* msstr;

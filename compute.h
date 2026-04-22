@@ -30,3 +30,4 @@ double calc_trans_norm(int k, int j, double** P);
 double ComputeXXX(int i, int j, double** P);
 double calc_trans(int k, int j, double** P);
 double smartsize1(int tk_l, int numWind, double** fw, double** bw, double* tk, double* P1, double** emis, double pix, double rho, double* newEpSize);
+void calculate_stationary_norm(int tk_l, double* results, double** P);
